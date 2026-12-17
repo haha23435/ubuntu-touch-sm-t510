@@ -45,7 +45,7 @@ fetch https://system-image.ubports.com/pool/rootfs-7a39ccd6d9f9e501f42a7d0a443df
   downloads/rootfs-24.04-2.x.tar.xz
 
 # Halium 11 generic arm64 GSI, pinned (same build the A50 port ships).
-fetch "https://ci.ubports.com/job/UBportsCommunityPortsJenkinsCI/job/ubports%252Fporting%252Fcommunity-ports%252Fjenkins-ci%252Fgeneric_arm64/job/halium-11.0/1542/artifact/halium_halium_arm64.tar.xz" \
+fetch "https://ci.ubports.com/job/UBportsCommunityPortsJenkinsCI/job/ubports%252Fporting%252Fcommunity-ports%252Fjenkins-ci%252Fgeneric_arm64/job/halium-11.0/lastSuccessfulBuild/artifact/halium_halium_arm64.tar.xz" \
   downloads/halium11-gsi-1542.tar.xz 48ed0fd15c3b6b3a29de2b683c511ab9fb54f148b6e25556dbe6a1767fb6d2a3
 
 # Magendanz TWRP 3.7.0 for the SM-T510 (Android 11 bootloader)
