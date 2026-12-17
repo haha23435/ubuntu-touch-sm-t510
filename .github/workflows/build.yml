@@ -19,14 +19,18 @@ jobs:
       - name: Build Docker image
         run: docker build -t t510-build docker/
 
+      - name: Run fetch and firmware extraction on host
+        run: |
+          set -e
+          scripts/fetch-deps.sh
+          scripts/extract-firmware.sh
+
       - name: Run build pipeline inside Docker
         run: |
           docker run --rm --privileged \
             -v "$PWD":/work -w /work \
             t510-build bash -c "
               set -e
-              scripts/fetch-deps.sh
-              scripts/extract-firmware.sh
               scripts/prepare-kernel.sh
               scripts/build-kernel.sh
               scripts/make-boot.sh
