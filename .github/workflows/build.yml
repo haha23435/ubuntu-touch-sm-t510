@@ -19,25 +19,17 @@ jobs:
       - name: Build Docker image
         run: docker build -t t510-build docker/
 
-      - name: Run fetch and firmware extraction on host
+      - name: Run full build pipeline
         run: |
           set -e
           scripts/fetch-deps.sh
           scripts/extract-firmware.sh
-
-      - name: Run build pipeline inside Docker
-        run: |
-          docker run --rm --privileged \
-            -v "$PWD":/work -w /work \
-            t510-build bash -c "
-              set -e
-              scripts/prepare-kernel.sh
-              scripts/build-kernel.sh
-              scripts/make-boot.sh
-              scripts/make-hybrid-vendor.sh
-              scripts/build-rootfs.sh
-              scripts/make-installer-zip.sh
-            "
+          scripts/prepare-kernel.sh
+          scripts/build-kernel.sh
+          scripts/make-boot.sh
+          scripts/make-hybrid-vendor.sh
+          scripts/build-rootfs.sh
+          scripts/make-installer-zip.sh
 
       - name: Upload installer zip artifact
         uses: actions/upload-artifact@v4
