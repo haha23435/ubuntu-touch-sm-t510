@@ -1,0 +1,43 @@
+name: Build Ubuntu Touch SM-T510
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Free up disk space (~35GB+)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          df -h
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t t510-build docker/
+
+      - name: Run build pipeline inside Docker
+        run: |
+          docker run --rm --privileged \
+            -v "$PWD":/work -w /work \
+            t510-build bash -c "
+              set -e
+              scripts/fetch-deps.sh
+              scripts/extract-firmware.sh
+              scripts/prepare-kernel.sh
+              scripts/build-kernel.sh
+              scripts/make-boot.sh
+              scripts/make-hybrid-vendor.sh
+              scripts/build-rootfs.sh
+              scripts/make-installer-zip.sh
+            "
+
+      - name: Upload installer zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ubuntu-touch-sm-t510-24.04
+          path: out/ubuntu-touch-sm-t510-24.04-*.zip
+          retention-days: 3
